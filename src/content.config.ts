@@ -11,7 +11,7 @@ const modules = defineCollection({
     levelNumber: z.number().min(1).max(4),
     description: z.string(),
     prerequisites: z.array(z.string()).optional(),
-    estimatedHours: z.number(),
+    estimatedHours: z.number(), // planning target only; pages show the real total via getStudyHours()
     icon: z.string(),
     tags: z.array(z.string()).optional(),
   }),

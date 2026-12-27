@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { getAllModules, getLessonsByModule, getModuleUrl, levelInfo } from '@utils/lessons';
+import { getAllModules, getLessonsByModule, getModuleUrl, getStudyHours, levelInfo } from '@utils/lessons';
 
 const allModules = await getAllModules();
 
@@ -11,15 +11,18 @@ const levels = [
   { key: 'specialist', number: 4, name: 'Specialist Tracks', description: 'Multi-axis, automation, and Industry 4.0', modules: allModules.filter(m => m.data.level === 'specialist') },
 ];
 
-// Get lesson counts per module
+// Get lesson counts and study time per module
 const lessonCounts: Record<string, number> = {};
+const studyHours: Record<string, number> = {};
 for (const mod of allModules) {
   const lessons = await getLessonsByModule(mod.data.slug);
   lessonCounts[mod.data.slug] = lessons.length;
+  studyHours[mod.data.slug] = getStudyHours(lessons);
 }
+const totalLessons = Object.values(lessonCounts).reduce((sum, n) => sum + n, 0);
 ---
 
-<BaseLayout title="Full Syllabus" description="Complete 20-module CNC machining curriculum — from shop safety to 5-axis programming. 4 levels, 127+ lessons.">
+<BaseLayout title="Full Syllabus" description={`Complete 20-module CNC machining curriculum — from shop safety to 5-axis programming. 4 levels, ${totalLessons} lessons.`}>
   <div class="syllabus-page container">
     <header class="page-header">
       <h1>Complete Syllabus</h1>
@@ -49,7 +52,7 @@ for (const mod of allModules) {
                 <p>{mod.data.description}</p>
                 <div class="module-card-footer label">
                   <span>{lessonCounts[mod.data.slug] || 0} lessons</span>
-                  <span>~{mod.data.estimatedHours}h</span>
+                  {lessonCounts[mod.data.slug] > 0 && <span>~{studyHours[mod.data.slug]}h</span>}
                 </div>
               </a>
             ))}

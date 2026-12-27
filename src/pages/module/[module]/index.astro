@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { getLessonUrl, levelInfo, baseUrl } from '@utils/lessons';
+import { getLessonUrl, getStudyHours, levelInfo, baseUrl } from '@utils/lessons';
 
 export async function getStaticPaths() {
   const allModules = await getCollection('modules');
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 
 const { module: mod, lessons } = Astro.props;
 const level = levelInfo[mod.data.level];
+const hours = getStudyHours(lessons);
 ---
 
 <BaseLayout title={mod.data.title} description={mod.data.description}>
@@ -38,7 +39,7 @@ const level = levelInfo[mod.data.level];
       <div>
         <div class="module-meta">
           <span class={`badge ${level.badgeClass}`}>Level {mod.data.levelNumber} — {level.name}</span>
-          <span class="meta-item label">~{mod.data.estimatedHours} hours</span>
+          {lessons.length > 0 && <span class="meta-item label">~{hours} {hours === 1 ? 'hour' : 'hours'}</span>}
         </div>
         <h1>{mod.data.title}</h1>
         <p class="module-description">{mod.data.description}</p>
