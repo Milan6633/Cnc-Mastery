@@ -267,6 +267,20 @@ h6 { font-size: var(--text-base); font-weight: var(--weight-semibold); letter-sp
   background: var(--color-bg-secondary);
 }
 
+/* Phones: a wide table scrolls inside its own box. Otherwise it widens the
+   whole page and pushes the header's menu button off-screen. */
+@media (max-width: 767px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose th,
+  .prose td {
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
 /* Horizontal rule */
 .prose hr {
   border: none;

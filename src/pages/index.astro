@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { baseUrl } from '@utils/lessons';
+import { baseUrl, getAllLessons } from '@utils/lessons';
 
 const levels = [
   {
@@ -124,11 +124,13 @@ const features = [
   },
 ];
 
+const lessonCount = (await getAllLessons()).length;
+
 // DRO fields — the hero readout. Values are counted up on load.
 const readout = [
   { field: 'MODULES', value: 20, display: '20', labelFi: 'MODUULIA', labelHi: 'मॉड्यूल' },
   { field: 'LEVELS', value: 4, display: '04', labelFi: 'TASOA', labelHi: 'स्तर' },
-  { field: 'LESSONS', value: 127, display: '127', labelFi: 'OPPITUNTIA', labelHi: 'पाठ' },
+  { field: 'LESSONS', value: lessonCount, display: String(lessonCount), labelFi: 'OPPITUNTIA', labelHi: 'पाठ' },
   { field: 'COST', value: 0, display: '0.00', labelFi: 'HINTA', labelHi: 'लागत' },
 ];
 ---
@@ -442,17 +444,22 @@ const readout = [
       '.feature-card, .level-card, .about-card'
     );
 
+    // Watch the parent, not the card: a card clipped to zero width never
+    // counts as intersecting, so observing it directly would never reveal it.
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const el = entry.target as HTMLElement;
-            el.classList.add('revealed');
-            observer.unobserve(el);
+            entry.target
+              .querySelectorAll(':scope > .reveal-ready')
+              .forEach((el) => el.classList.add('revealed'));
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.15 }
+      // The huge top margin counts sections already scrolled past, so jumping
+      // down the page (End key, fast flick) can't leave cards hidden.
+      { rootMargin: '100000px 0px -15% 0px' }
     );
 
     reveals.forEach((el, i) => {
@@ -461,7 +468,7 @@ const readout = [
       const idx = siblings.indexOf(el);
       el.style.transitionDelay = `${idx * 60}ms`;
       el.classList.add('reveal-ready');
-      observer.observe(el);
+      if (el.parentElement) observer.observe(el.parentElement);
     });
   }
 </script>
