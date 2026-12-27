@@ -17,12 +17,12 @@ tags: ["gcode", "milling", "subprograms", "M98", "M99"]
 
 When the same machining pattern repeats at several positions, writing the same moves over and over wastes program memory and invites errors. A **subprogram** lets you write the pattern once and call it from each position.
 
-## M98 — Call a Subprogram
+## M98 â€” Call a Subprogram
 
 M98 Pxxxx Lxx
 
-- P — the program number to call (O1000 = P1000)
-- L — repeat count (omit for one call)
+- P â€” the program number to call (O1000 = P1000)
+- L â€” repeat count (omit for one call)
 
 `gcode
 G90 G54 G17 G21
@@ -37,7 +37,7 @@ M98 P1000
 M30
 `
 
-## M99 — Return from a Subprogram
+## M99 â€” Return from a Subprogram
 
 Every subprogram ends with M99, which sends the control back to the main program at the line after the M98 call.
 
@@ -70,7 +70,7 @@ This is sometimes used for program chaining and is not a normal subprogram retur
 
 ## Worked Example
 
-Four Ø10 mm through holes at the corners of a 100 × 100 mm rectangle, called from a single drilling subprogram:
+Four Ã˜10 mm through holes at the corners of a 100 Ã— 100 mm rectangle, called from a single drilling subprogram:
 
 `gcode
 O0001 (Main program)
@@ -95,7 +95,7 @@ G28 G91 X0 Y0
 G90
 M30
 
-O1000 (Subprogram — spot drill at current XY)
+O1000 (Subprogram â€” spot drill at current XY)
 G81 X0 Y0 Z-2.0 R5.0 F250
 M99
 `

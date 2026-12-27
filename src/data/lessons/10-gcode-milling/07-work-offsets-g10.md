@@ -2,9 +2,9 @@
 title: "Work Offsets and G10 Programmable Data Input"
 module: "10-gcode-milling"
 lessonNumber: 7
-description: "Use G54–G59 work offsets, G10 to set them from the program, G52 local offsets, and G53 machine coordinates."
+description: "Use G54â€“G59 work offsets, G10 to set them from the program, G52 local offsets, and G53 machine coordinates."
 objectives:
-  - "Select work offsets G54–G59 and understand when to use each"
+  - "Select work offsets G54â€“G59 and understand when to use each"
   - "Set work offsets and tool offsets with G10 programmable data input"
   - "Apply G52 local coordinate system for temporary shifts"
   - "Use G53 to move to machine-absolute positions"
@@ -17,11 +17,11 @@ tags: ["gcode", "milling", "offsets", "G54", "G10", "G52", "G53"]
 
 A CNC machine has several coordinate layers. From outermost to innermost:
 
-- **Machine coordinates** — fixed by the manufacturer (home position)
-- **Work coordinates** — G54, G55, G56, G57, G58, G59 (set by the operator)
-- **Local coordinates** — G52 (a temporary shift within the active work offset)
+- **Machine coordinates** â€” fixed by the manufacturer (home position)
+- **Work coordinates** â€” G54, G55, G56, G57, G58, G59 (set by the operator)
+- **Local coordinates** â€” G52 (a temporary shift within the active work offset)
 
-## G54–G59 — Selecting a Work Offset
+## G54â€“G59 â€” Selecting a Work Offset
 
 G54 is the default. Most jobs use one work offset, but multiple fixtures use different ones:
 
@@ -29,12 +29,12 @@ G54 is the default. Most jobs use one work offset, but multiple fixtures use dif
 G54          (select first vise)
 G00 X0 Y0    (move to G54 zero)
 G55          (select second vise)
-G00 X0 Y0    (move to G55 zero — different position)
+G00 X0 Y0    (move to G55 zero â€” different position)
 `
 
-G54 through G59 are stored in the control's offset registers. G54.1 P1–P48 (extended offsets) are available on many controls.
+G54 through G59 are stored in the control's offset registers. G54.1 P1â€“P48 (extended offsets) are available on many controls.
 
-## G10 — Setting Offsets from the Program
+## G10 â€” Setting Offsets from the Program
 
 G10 lets you write work and tool offsets directly in the G-code, eliminating manual entry.
 
@@ -59,7 +59,7 @@ G10 is useful for:
 - Fixture offset tables in a program header
 - Parametric setups where the offset values come from a macro
 
-## G52 — Local Coordinate System
+## G52 â€” Local Coordinate System
 
 G52 temporarily shifts the origin of the active work coordinate:
 
@@ -70,14 +70,14 @@ G00 X0 Y0           (moves to X10 Y5 in G54 space)
 G52 X0 Y0 Z0         (cancel the local shift)
 `
 
-The local shift is added on top of the active work offset. Cancel it with G52 X0 Y0 Z0. G52 is modal — it stays active until changed or cancelled.
+The local shift is added on top of the active work offset. Cancel it with G52 X0 Y0 Z0. G52 is modal â€” it stays active until changed or cancelled.
 
-## G53 — Machine Coordinate System
+## G53 â€” Machine Coordinate System
 
-G53 moves to a position in machine coordinates, regardless of the active work offset. It is non-modal — it affects only the block it is in:
+G53 moves to a position in machine coordinates, regardless of the active work offset. It is non-modal â€” it affects only the block it is in:
 
 `gcode
-G53 G00 Z0          (rapid Z to machine home — safe retract)
+G53 G00 Z0          (rapid Z to machine home â€” safe retract)
 G53 X-200.0 Y-50.0  (move to a specific fixture-change position)
 `
 
@@ -86,16 +86,16 @@ G53 is useful for:
 - Tool change positions that must be the same every time
 - Clearance moves when the part is large or oddly positioned
 
-## Worked Example — Two Vises
+## Worked Example â€” Two Vises
 
 `gcode
 G90 G94 G17 G21 G40 G49 G80
 G54               (first vise)
 G00 X0 Y0
 M98 P1000 L1      (cut part 1)
-G55               (second vise — operator set G55 to the second vise zero)
+G55               (second vise â€” operator set G55 to the second vise zero)
 G00 X0 Y0
-M98 P1000 L1      (cut part 2 — same subprogram, different offset)
+M98 P1000 L1      (cut part 2 â€” same subprogram, different offset)
 M30
 `
 

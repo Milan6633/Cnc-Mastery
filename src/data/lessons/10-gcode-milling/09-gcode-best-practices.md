@@ -37,7 +37,7 @@ Absolute reset      G90
 Program end         M30
 `
 
-## The Safety Block — Every Code Explained
+## The Safety Block â€” Every Code Explained
 
 G90 G94 G17 G21 G40 G49 G80
 
@@ -73,11 +73,11 @@ Without G43 the tool runs at the wrong Z height. The tool may hit the part or th
 
 ## Debugging a New Program
 
-1. **Single block** — execute one block at a time. Check the position on the screen before pressing Cycle Start.
-2. **Dry run** — rapids move at a reduced jog speed. Verify the tool path without cutting.
-3. **Feed hold** — keep a hand near the feed-hold button. If something looks wrong, stop and check.
-4. **Feed override** — start at 50% and increase to 100% as you gain confidence.
-5. **Backplot** — if the control has a graphic display, run the program in graphics mode before cutting.
+1. **Single block** â€” execute one block at a time. Check the position on the screen before pressing Cycle Start.
+2. **Dry run** â€” rapids move at a reduced jog speed. Verify the tool path without cutting.
+3. **Feed hold** â€” keep a hand near the feed-hold button. If something looks wrong, stop and check.
+4. **Feed override** â€” start at 50% and increase to 100% as you gain confidence.
+5. **Backplot** â€” if the control has a graphic display, run the program in graphics mode before cutting.
 
 ## Self-Check Questions
 
