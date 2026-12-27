@@ -41,6 +41,13 @@ export async function getAdjacentLessons(moduleSlug: string, lessonNumber: numbe
   return { prev, next };
 }
 
+/** Study time for a set of lessons, in hours to the nearest half (minimum 0.5).
+    Summed from each lesson's own duration, so it always matches the content. */
+export function getStudyHours(lessons: { data: { duration: string } }[]) {
+  const minutes = lessons.reduce((sum, l) => sum + (parseInt(l.data.duration, 10) || 0), 0);
+  return Math.max(0.5, Math.round(minutes / 30) / 2);
+}
+
 /** Prepend the Astro base path to a root-relative URL. */
 export function baseUrl(path: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
